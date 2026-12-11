@@ -47,7 +47,7 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
         <div className="container">
           <Thumb layers={thumbs[slug] ?? []} ratio="16 / 9" className="case-hero-media" />
           <article className="prose">
-            <MDXRemote source={body} components={mdxComponents} options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }} />
+            <MDXRemote source={body} components={mdxComponents} options={{ blockJS: false, mdxOptions: { remarkPlugins: [remarkGfm] } }} />
           </article>
           <nav className="case-nav" aria-label="Case studies">
             <Link href="/" className="text-link">← All work</Link>
