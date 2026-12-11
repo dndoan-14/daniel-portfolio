@@ -1,0 +1,156 @@
+---
+title: "Closing Macaw's Adoption Gap"
+slug: "adoption-gap"
+order: 1
+summary: "Users came back every day but never planned their day. Research showed why: they were afraid of failing their own plan."
+heroMetric: "+13pp D1 adoption in 4 weeks"
+role: "Growth Product Manager · research & design lead"
+timeline: "2024"
+team: "Me (PM, research & design lead) · 1 UI designer · 2 developers"
+domain: "B2C productivity (iOS, web)"
+tags: ["Growth", "Research", "Onboarding", "Behavior design"]
+seo:
+  title: "Closing Macaw's Adoption Gap — Daniel Doan"
+  description: "How research into why users skipped planning lifted Macaw's D1 adoption from 5% to 18% in 4 weeks, and to 43.4% over later iterations."
+---
+
+<TLDR
+  problem="19% of new users returned on day 1 but never submitted an agenda, the one step that makes Macaw different from any other to-do list. D1 adoption sat at 5%."
+  role="Growth PM and design lead on this project. I framed the problem, designed and ran the research, synthesized insights and set the design direction."
+  results={[
+    "D1 adoption 5% → 18% (+13pp) in 4 weeks",
+    "Activation 64% → 61% (−3pp), a planned trade-off tracked as a guardrail",
+    "D1 adoption later reached 43.4% over further iterations"
+  ]}
+/>
+
+## Context
+
+Macaw is a daily planner for busy professionals. It is built around one loop:
+
+**Capture tasks → Plan the day → Submit agenda → Execute → Reflect**
+
+The product only delivers its value when users complete that loop, especially **Submit agenda**, the moment they commit to a plan for the day. Our north star metric is `agenda_submitted`.
+
+We track new users through a lifecycle model that combines AARRR with a product-led flywheel. After we improved activation post-MVP, the next stage was adoption. That is where we found the problem.
+
+**How we define the metrics**
+- **Activation:** % of new users who complete their first task after submitting their first agenda, on day 0. This is our moment of value.
+- **D1 return:** % of users who open the app on day 1.
+- **D1 adoption:** % of users who return on day 1 **and** submit an agenda.
+
+<Gallery images={["https://uxfolio-prod.s3.us-east-1.amazonaws.com/5d2438a887e28a0004720cd5/69b0d479df7ada16ffe242b4/cPG2dTaknC7IIINc.png"]} caption="The lifecycle model we used to track new users" />
+
+## The problem
+
+Our Mixpanel funnel for new users:
+
+<Funnel steps={[
+  { label: "Activation", value: "64%" },
+  { label: "D1 return", value: "24%" },
+  { label: "D1 adoption", value: "5%" }
+]} />
+
+The gap between 24% and 5% was the signal. **19% of new users came back on day 1**, created and completed tasks, but never submitted an agenda. They were using Macaw as a plain to-do list and never reached the planning habit, which is what drives long-term retention. Our growth work was producing activity, not engagement.
+
+## Research
+
+**Research question:** Why do users who already return and engage still skip Submit agenda?
+
+**Three hypotheses**
+1. **They don't understand planning.** They don't know what "Plan" means or what it does for them.
+2. **They don't see the value.** They understand it but see no difference from a to-do list.
+3. **Planning feels like pressure.** Submitting an agenda feels like a commitment they might fail.
+
+**Who I talked to.** I screened for the users most likely to reveal what was happening: activated, returned on at least 2 separate days, `task_completed ≥ 4` but `agenda_submitted ≤ 2`. In other words, people actively using the product while skipping its core behavior.
+
+**Method.** An in-app survey in Survicate (target 10–20 responses), then in-depth interviews with 3–5 selected participants.
+
+<Callout>
+Our UX researcher was on another project at the time. I designed the study, had her review it, and ran the interviews myself, so the team could keep momentum.
+</Callout>
+
+## What we found
+
+All three hypotheses held, each for a different group of users:
+
+| Group | What was happening | Hypothesis |
+|---|---|---|
+| **To-do list users** | Creating and completing tasks felt like enough. Planning was an extra step with no clear payoff. | H2 |
+| **Feature misunderstanding** | They went through onboarding without understanding what "Plan" meant or what to do with it. | H1 |
+| **Commitment avoidance** | They understood planning and avoided it on purpose. Not finishing an agenda felt like failing. | H3 |
+
+**Key insights**
+- **Fast activation can hurt adoption.** Our short onboarding got users started quickly, but left a comprehension gap that showed up the next day. We measured completion when we should have measured understanding.
+- **The value of planning isn't self-evident.** It has to be shown, not assumed.
+- **This was an emotional problem, not a usability one.** The third group didn't need clearer UI. They needed planning to feel safe to try.
+
+<Gallery images={["https://uxfolio-prod.s3.us-east-1.amazonaws.com/5d2438a887e28a0004720cd5/69b0d479df7ada16ffe242b4/42aQL2jF1ui8qonO.png"]} caption="Three groups, three reasons to skip planning" />
+
+## Design direction
+
+I turned the insights into three directions, each mapped to a hypothesis.
+
+### 1. Onboarding: teach why before how *(H1, H2)*
+
+The original onboarding was four quick steps: create account, warm-up welcome, plan your day, launch. It worked on day 0. On day 1, users landed on "What do you want to get done today?", added tasks and stopped. Nothing told them why submitting mattered. The onboarding had taught **how**, not **why**.
+
+I looked at how habit-forming apps such as Routinery and Attainify onboard users. They don't rush activation. They name the user's pain first, then position the product as the answer. Macaw is a productivity tool first and a habit builder second, so copying that depth would cost too much activation. We borrowed the principle instead: give just enough empathy and value context to make planning feel worth doing.
+
+The new flow adds short interactive screens that describe a familiar problem, so users recognize themselves before they're asked to plan.
+
+<Gallery images={["https://uxfolio-prod.s3.us-east-1.amazonaws.com/5d2438a887e28a0004720cd5/69b0d479df7ada16ffe242b4/GqtSlaNo90oR1tiw.png", "https://uxfolio-prod.s3.us-east-1.amazonaws.com/5d2438a887e28a0004720cd5/69b0d479df7ada16ffe242b4/lqMPiWJWbYls5ZhS.png", "https://uxfolio-prod.s3.us-east-1.amazonaws.com/5d2438a887e28a0004720cd5/69b0d479df7ada16ffe242b4/KVyqbBVSLRx7Vxqn.png", "https://uxfolio-prod.s3.us-east-1.amazonaws.com/5d2438a887e28a0004720cd5/69b0d479df7ada16ffe242b4/pjaZfpsHExHd9DJn.png"]} caption="Redesigned onboarding: name the problem first, then ask users to plan" />
+
+<PrototypeEmbed src="https://embed.figma.com/proto/U1NB2s5g1sxalLlFf9OfQK/Sprint-3.0?node-id=1-2618&embed-host=share" caption="Redesigned onboarding prototype" />
+
+**Trade-off:** a longer onboarding would lower activation. We accepted that on purpose: fewer activated users, but users who understand why they plan.
+
+### 2. Nudge system: the right prompt at the right moment *(H1, H2)*
+
+Users who returned without submitting needed to meet planning again, without pressure.
+
+- **Second onboarding:** shown on the 2nd or 3rd return without a submitted agenda. It explains why planning matters, not how to do it again.
+- **Layered nudges**, triggered only after the user shows intent (adds at least one task), each firing once per session: a pulse on the Submit button after 60 seconds of inactivity, one push notification if they leave without submitting, and another pulse when they come back.
+- **Yesterday in Review:** for users who completed at least one task on day 1, a 3-screen recap the next morning shows what they achieved, then connects it to planning.
+
+<Gallery images={["https://uxfolio-prod.s3.us-east-1.amazonaws.com/5d2438a887e28a0004720cd5/69b0d479df7ada16ffe242b4/m72QigyQ9FPhc8jT.png", "https://uxfolio-prod.s3.us-east-1.amazonaws.com/5d2438a887e28a0004720cd5/69b0d479df7ada16ffe242b4/7QlB8RLhAzNlYnqb.png", "https://uxfolio-prod.s3.us-east-1.amazonaws.com/5d2438a887e28a0004720cd5/69b0d479df7ada16ffe242b4/cbSbXCt3IokLYx2a.png", "https://uxfolio-prod.s3.us-east-1.amazonaws.com/5d2438a887e28a0004720cd5/69b0d479df7ada16ffe242b4/RkrdISpBIIMclNEj.png"]} caption="Yesterday in Review and the layered nudges" />
+
+**Trade-off:** more friction at re-entry. Accepted, given a 5% baseline.
+
+### 3. Reframe: make planning feel light *(H3)*
+
+We shifted planning from "a commitment you must complete" to "a filter for what matters today":
+- **Language:** removed words that imply obligation and rewrote messages to guide and encourage.
+- **Progress:** show momentum through the day instead of what's left undone.
+- **No guilt triggers:** stop reminding users about unfinished agendas in ways that feel like failure.
+
+The clearest example was our 5pm push: *"You still have 2 tasks left."* It was meant to help, but it landed as guilt at the end of the day. We replaced it with an end-of-day view. When a user with a submitted agenda opens the app after 3pm, **Focus mode** shows only the important tasks still open. If there are none, **3h-mode** shows the remaining tasks in a calm layout. The message changed from "you haven't finished" to "here's what still matters, if you want it."
+
+<Gallery images={["https://uxfolio-prod.s3.us-east-1.amazonaws.com/5d2438a887e28a0004720cd5/69b0d479df7ada16ffe242b4/686N9pbDuU5N914u.png", "https://uxfolio-prod.s3.us-east-1.amazonaws.com/5d2438a887e28a0004720cd5/69b0d479df7ada16ffe242b4/lKYDRjwCt3KMrMNv.png", "https://uxfolio-prod.s3.us-east-1.amazonaws.com/5d2438a887e28a0004720cd5/69b0d479df7ada16ffe242b4/Fiev8kJUEs6fATxf.png"]} caption="Rewritten messages, 3h-mode and Focus mode" />
+
+## Results
+
+Measured over 4 weeks after launch, against the previous 4-week cohort:
+
+<Metrics items={[
+  { value: "5% → 18%", label: "D1 adoption", delta: "+13pp" },
+  { value: "64% → 61%", label: "Activation (guardrail)", delta: "−3pp" }
+]} />
+
+The activation drop was predicted and accepted from the start, and we tracked activation as a guardrail throughout. D1 adoption rose even as activation fell, a sign that we were bringing in better-fit users, not just more of them. I defended the trade-off to our founder with cohort data: losing 3pp of activation to gain 13pp of D1 adoption meant more users reaching the behavior that drives retention.
+
+The result confirmed the core finding. The planning feature was right. The way we introduced it was wrong.
+
+## What happened next
+
+The redesign was the first step, not the finish line. Over further iterations and new features aimed at day-1 behavior, **D1 adoption grew from 18% to 43.4%**, more than eight times the original 5% baseline.
+
+<Metrics items={[
+  { value: "5% → 18% → 43.4%", label: "D1 adoption over iterations" }
+]} />
+
+## Key takeaway
+
+**Adoption isn't always a comprehension problem. Sometimes it's an emotional one.**
+
+The third group understood the product and saw its value, yet still avoided it because failing their own plan felt worse than not planning. In habit-forming products, friction in commitment can hurt as much as friction in usability. A fast onboarding is only good if it builds the understanding users need to come back.

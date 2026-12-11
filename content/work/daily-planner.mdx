@@ -1,0 +1,138 @@
+---
+title: "Macaw: Designing an Opinionated Daily Planner"
+slug: "daily-planner"
+order: 2
+summary: "Every to-do app competes on features. We chose a different axis: helping busy people decide what to do today, and commit to it."
+heroMetric: "Product strategy · discovery → MVP"
+role: "Growth Product Manager · product strategy & concept lead"
+timeline: "2022"
+team: "Me · 2 designers · 3 developers · 1 QC"
+domain: "B2C productivity (iOS, web)"
+tags: ["Product strategy", "Discovery", "Positioning", "MVP"]
+seo:
+  title: "Macaw: Designing an Opinionated Daily Planner — Daniel Doan"
+  description: "How Macaw pivoted from a team tool to a personal daily planner: competitive positioning, user research, product decisions and an MVP shipped on time."
+---
+
+<TLDR
+  problem="To-do apps help people capture everything, then leave them alone with a 40-item list every morning. Users weren't short of features. They were short of a way to decide what to do today."
+  role="Growth PM. I proposed the pivot to a personal planner, ran discovery, chose the product direction, and created the core concepts for My Day, My Tasks, Task detail and Plan. Our designers built the final UI."
+  results={[
+    "Chose a new axis to compete on: intentional planning, not feature depth",
+    "Shipped the MVP on time by cutting scope after sprint 1",
+    "No metrics yet at this stage. The tracking we set up after launch became the starting point of the Activation case"
+  ]}
+/>
+
+## Context
+
+Macaw started as a planning tool for teams. It was complex, full of rules, and competed head-on with Jira and Asana, while its one difference, a daily stand-up and plan, wasn't big enough to win on.
+
+Then I noticed something inside our own company: people used the planning feature for their **personal** work. I ran a quick round of research, found the same pain outside the team, and proposed a pivot to a personal daily planner for busy professionals. Our founder approved it and made me PM of the new direction.
+
+The market looked crowded. But the problem wasn't missing features:
+
+- **Task overload.** Lists keep growing, and the longer they get, the harder it is to start.
+- **Decision fatigue.** "What should I do next?" burns energy before any work begins.
+- **No commitment.** Without a clear "this is my plan for today", there's nothing to look back on at the end of the day.
+
+> **Users needed a tool that helps them decide, not just one that stores.**
+
+## Competitive landscape
+
+| App | Strong at | What's missing |
+|---|---|---|
+| **Todoist** | Fast capture, labels, filters, integrations | Nothing helps users decide what to do today |
+| **Things 3** | Beautiful design, a "Today" list | Today is passive, built from due dates. No limit, no reflection |
+| **TickTick** | Pomodoro, calendar view, time management | No moment of commitment |
+| **Microsoft To Do** | "My Day": pick tasks each morning, list resets daily | Picking is optional. No commitment step, no closing the day |
+| **Notion** | Total flexibility | Users must build and maintain their own system |
+
+Most competitors play on **feature depth**: more features, more integrations. A small team can't win there. Some apps already have a "today" space, but few ask users to **commit** to a plan and **close** their day.
+
+**Macaw's position: intentional planning.** Not the app with the most features or the fewest, but one with an opinion on how a workday should start and end. We'd win by removing the wrong friction and adding the right one.
+
+## Research
+
+I interviewed 5 people: knowledge workers aged 25–35 who used at least one task app and weren't happy with their workflow. Each session ran 30–45 minutes and focused on what they actually did, not what they wished they did.
+
+**Three patterns**
+1. **No way to prioritize.** All 5 felt overwhelmed looking at their list in the morning. Most scrolled and picked the easiest or newest task.
+2. **Tasks never resolved.** 4 of 5 kept tasks untouched for over 2 weeks. Deleting felt like giving up, so they stayed.
+3. **No closure.** None of the 5 had any end-of-day ritual. They ended the day unsure what they'd done, even on productive days.
+
+> **The core problem is not managing tasks. It's making a decision.** Every morning, users start from scratch: "Of these 40 tasks, which ones today?" No app supports that moment.
+
+**Persona: Phuong, the busy professional** (one of our interviewees, shared with her permission). Marketing manager, 28. Uses Todoist, sticky notes and a calendar. Adds tasks the moment she thinks of them but rarely reviews them, checks email and Zalo before her task app, and picks the easiest task first. She wants to feel in control, not to get more done, and feels guilty when she misses her own plan.
+
+<Gallery images={["https://uxfolio-prod.s3.us-east-1.amazonaws.com/5d2438a887e28a0004720cd5/69d5dfc0ac0556279312bc9a/cqQMRO4hBwUF3LBo.png", "https://uxfolio-prod.s3.us-east-1.amazonaws.com/5d2438a887e28a0004720cd5/69d5dfc0ac0556279312bc9a/MOnYY7kNkzzpvpVw.png"]} cols={2} caption="From discovery: persona and current journey" />
+
+## Problem framing
+
+| Layer | What we saw |
+|---|---|
+| **Symptom** | Users don't finish the tasks that matter today |
+| **Behavior** | They have no process for deciding what today's tasks are |
+| **Root cause** | Nothing moves them from "everything I need to do" to "today I'll only do these" |
+
+Existing apps treat the symptom with reminders and priority flags. They skip the root cause.
+
+> **How might we help users move from an overwhelming list to a clear, committed daily plan, without building their own system?**
+
+The answer wasn't another feature. It was a **daily commitment ritual**: one clear moment each day to turn a long list into today's plan.
+
+## Directions explored
+
+| Direction | Idea | Trade-off |
+|---|---|---|
+| **A · AI auto-prioritization** | AI ranks tasks by deadline, effort and context. Users approve | Takes away agency, and one wrong call breaks trust. It also doesn't create commitment: users receive a plan instead of choosing one |
+| **B · Time-blocking** | Users assign each task to a time slot | Works for disciplined users. For overwhelmed ones it adds friction and anxiety, and one slip collapses the plan |
+| **C · Minimal daily plan ✅** | Each morning, users pick tasks into "My Day". The day ends with a short reflection | Puts the choice on the user. That's the point: choosing creates commitment |
+
+**Why C:** it targets the root cause, needs no complex onboarding or AI infrastructure, can be tested with users quickly, and fits what users told us they wanted: control.
+
+## Product decisions
+
+The concept: **My Tasks** holds everything, with no pressure to act today. **My Day** is where commitment happens. Every morning, users plan by picking from My Tasks, then **submit** their agenda.
+
+| Decision | Why | Trade-off |
+|---|---|---|
+| **Split My Tasks and My Day** | One list puts users back in front of 40 tasks. Two spaces create two mental models: backlog and commitment | One more concept to learn |
+| **Plan first, no Skip** | Writing down an intention makes action more likely. An early version had a Skip button. We removed it: without Submit, users fall back into to-do-list habits and never build the planning habit | Many users had asked for Skip. After we removed it they kept using the app and didn't complain, though we didn't measure churn |
+| **No automatic carry-over** | Unfinished tasks go back to My Tasks, not to tomorrow. Auto carry-over would mean users never ask "does this still matter?" | A small daily friction, on purpose |
+| **A 5-task cap: tested, then dropped** | We tested a limit of 5, with a soft warning instead of a hard block, to push prioritizing over collecting | Users started with more than 5 tasks and settled below 5 after a few days. But on busy days the cap felt restrictive and annoying, so we dropped it before launch |
+
+Removing Skip became a principle the team brought up every time we added a new experience: **keep it convenient, but protect the commitment.**
+
+<Gallery images={["https://uxfolio-prod.s3.us-east-1.amazonaws.com/5d2438a887e28a0004720cd5/69d5dfc0ac0556279312bc9a/6931NPfH1NNj3wIr.png", "https://uxfolio-prod.s3.us-east-1.amazonaws.com/5d2438a887e28a0004720cd5/69d5dfc0ac0556279312bc9a/fWjpP17sWfUMz8zG.png", "https://uxfolio-prod.s3.us-east-1.amazonaws.com/5d2438a887e28a0004720cd5/69d5dfc0ac0556279312bc9a/XWYEzaf9ySRMPtyP.png", "https://uxfolio-prod.s3.us-east-1.amazonaws.com/5d2438a887e28a0004720cd5/69d5dfc0ac0556279312bc9a/5Qc4euca78eK9Q1J.png"]} caption="My Tasks → Plan → Submit → My Day" />
+
+**Validation:** before building, I tested the concept with a few users through interviews and usability tests on the prototype.
+
+## Shipping the MVP
+
+The MVP scope was create task, Plan, Submit, My Day and End your day, over 2 sprints, with animation on the main flow.
+
+Sprint 1 went wrong. Developers reused the data model from the old team app and it performed badly: suggestions lagged, lists stuttered, and we fell behind. I had two options:
+
+- **Build on and fix later.** We'd hit the deadline, but tech debt would pile up and our tests wouldn't reflect the real product.
+- **Cut scope ✅.** Ship only the happy path (plan, submit, mark as done, complete agenda) and move the rest to a prioritized UX debt list.
+
+I chose to cut. The design lead confirmed the happy path was enough, and the founder and marketing agreed. **The MVP launched on time.** Animations came back in sprint 3.
+
+## What happened next
+
+We had no metrics at this stage, so after launch we set up tracking in Mixpanel. The first funnel showed what the concept alone couldn't: **56% of new users who submitted their first agenda never completed a task that day.** End your day, cut from the MVP, came back in that work because the data showed it mattered.
+
+That became the next chapter: [Improving Activation after MVP Launch](/work/activation).
+
+## Reflection
+
+**What worked**
+- **Framing before solving.** Splitting the problem into symptom, behavior and root cause kept us from jumping to features, and every later decision traced back to it.
+- **Holding a product opinion.** Many apps try to please everyone with settings and toggles. Macaw chose a clear opinion on how to work. That's harder, but it gives a product character.
+
+**What I'd do differently**
+- **A wider research sample.** All 5 participants were knowledge workers aged 25–35. Freelancers, students or managers might have shown different pains.
+- **Test assumptions earlier and harder.** The 5-task cap came from cognitive-load reasoning, not user evidence. Testing showed users already planned less once the habit formed; a hard number only got in the way on busy days.
+- **Design for interruptions.** We didn't handle the urgent task that lands mid-day when My Day is already planned.
+- **Measure from day one.** We shipped the concept before we could measure it. Next time I'd set up tracking with the MVP, not after it.

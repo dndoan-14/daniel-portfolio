@@ -1,0 +1,105 @@
+---
+title: "Improving Activation after MVP Launch"
+slug: "activation"
+order: 3
+summary: "New users planned their first day, then never started it. I found the one leak in the funnel and redesigned the moment between planning and doing."
+heroMetric: "Activation 44% → 65% (+21pp)"
+role: "Growth Product Manager · research & solution lead, also managing design"
+timeline: "2022–23"
+team: "Me · 2 designers · 3 developers · 1 QC"
+domain: "B2C productivity (iOS, web)"
+tags: ["Growth", "Activation", "Funnel analysis", "Behavior design"]
+seo:
+  title: "Improving Activation after MVP Launch — Daniel Doan"
+  description: "How closing the gap between planning and doing lifted Macaw's activation from 44% to 65% after MVP launch and cut time to value by 20%."
+---
+
+<TLDR
+  problem="After MVP launch, 56% of new users who submitted their first agenda never completed a single task on day 0. They planned their day, then left."
+  role="Growth PM, also managing the design team. I redefined activation, read the funnel, wrote and tested three hypotheses, and led the solution with our designers."
+  results={[
+    "Activation 44% → 65% (+21pp)",
+    "Time to value −20%",
+    "Activation = % of new users who complete their first task after submitting their first agenda, on day 0"
+  ]}
+/>
+
+## Context
+
+Macaw is a daily planner for busy professionals. It is not just a to-do list. It helps people plan each day and actually get it done:
+
+**Capture tasks → Plan the day → Execute → Reflect**
+
+At launch, we counted a user as activated the way most to-do apps do: they created a task and submitted their first agenda. But that stops at planning, and Macaw's promise is getting the planned work done. So I moved activation to the moment of value:
+
+**Install → Sign up → Create first task → Submit agenda → Complete first task**
+
+**How we measure activation:** % of new users who complete their first task **after submitting their first agenda, on day 0**. Every activation number in this case is measured from the Submit agenda step.
+
+## The problem
+
+Our Mixpanel funnel for new users in the weeks after MVP launch:
+
+<Funnel steps={[
+  { label: "Installed", value: "152" },
+  { label: "Signed up", value: "97", rate: "63.8%" },
+  { label: "Created first task", value: "81", rate: "83.5%" },
+  { label: "Submitted agenda", value: "81", rate: "100%" },
+  { label: "Completed first task (day 0)", value: "36", rate: "44.4%" }
+]} />
+
+After sign-up, the funnel had **one big leak**. Every user who created a task also submitted an agenda, but only 44% went on to complete a task. **56% of users who had just planned their day left before doing anything.**
+
+So this was not a comprehension problem. These users had learned the app and built a plan. They just never reached the moment of success, and without that first sense of progress there was no reason to come back tomorrow.
+
+> **Why do users who have just planned their day not complete a single task?**
+
+## Hypotheses and validation
+
+I walked the team through the experience right after Submit, step by step, in a few quick brainstorms. From that I wrote three hypotheses and picked a different way to test each one.
+
+| Hypothesis | How I tested it | What I found |
+|---|---|---|
+| **H1 · No clear next action.** After submitting, users don't know what to do next, or whether onboarding is over. | Session replays after Submit; time spent on My Day; UI review of the transition | Users paused for a few seconds, then many left My Day without starting a task. The app jumped straight to My Day with no transition, so submitting felt like nothing happened. |
+| **H2 · No sense of commitment.** Submitting is a light action that doesn't feel like committing to start. | In-app survey (Survicate): how users felt after submitting, and what they thought came next | Users felt no commitment. They submitted, went back to their work and forgot the app. |
+| **H3 · A weak reward loop.** Completing a task doesn't feel like an achievement worth repeating. | Heuristic review of completion feedback; watching users complete a task | Apart from the checkmark, there was no feedback. Users expected something more rewarding. |
+
+**All three held.** The flow ended at Submit. Nothing told users what to do next, nothing made the plan feel like theirs, and nothing celebrated the first win. Users planned, but never moved to action.
+
+## What we shipped
+
+I set one goal for the work: **connect planning to action in a single, continuous flow.** I defined the direction and interactions; our designers built the final screens.
+
+### 1. Make the next step obvious *(H1)*
+- A **0.5s transition** after Submit, so users see their agenda being created instead of a sudden jump.
+- A light **"Complete your first task" guide** on My Day, helpful but never forced.
+- **Gentle nudges** if no task is done: a pulse in the app after 15 minutes, or one push notification an hour after leaving.
+
+### 2. Make the plan feel like theirs *(H2)*
+- My Day now opens with **"Here's your day"**, rewritten to feel personal.
+- My Day looks clearly different from the planning screen, so it reads as "today, in progress", not "a list I just edited".
+
+<Gallery images={["https://uxfolio-prod.s3.us-east-1.amazonaws.com/5d2438a887e28a0004720cd5/69a911a23e98625bff930bde/5QwQezc8F2EpIbaa.png", "https://uxfolio-prod.s3.us-east-1.amazonaws.com/5d2438a887e28a0004720cd5/69a911a23e98625bff930bde/xi2dN6ygfrPtZq2u.png"]} cols={4} caption="Before: Start your day, then straight to My Day" />
+
+<Gallery images={["https://uxfolio-prod.s3.us-east-1.amazonaws.com/5d2438a887e28a0004720cd5/69a911a23e98625bff930bde/KmlDwmW7z02bS3Vi.png", "https://uxfolio-prod.s3.us-east-1.amazonaws.com/5d2438a887e28a0004720cd5/69a911a23e98625bff930bde/45dxidHQNJvfCguI.png", "https://uxfolio-prod.s3.us-east-1.amazonaws.com/5d2438a887e28a0004720cd5/69a911a23e98625bff930bde/kWPO69b2gZhIYyyk.png"]} cols={4} caption="After: a 0.5s transition, then “Here’s your day”" />
+
+### 3. Make the first win feel like a win *(H3)*
+- A **completion micro-interaction** on the task checkbox, with **haptic feedback**.
+- **End your day**, a closing moment once every task is done. We had cut it from the MVP to ship on time, and brought it back here, where the data showed it mattered.
+
+## Results
+
+<Metrics items={[
+  { value: "44% → 65%", label: "Activation (first task completed after Submit, day 0)", delta: "+21pp" },
+  { value: "−20%", label: "Time to value (Submit → first completed task)" }
+]} />
+
+The fix was not a big new feature. It was designing the half-second after Submit and the moment after Complete, the two places where new users had been quietly dropping out.
+
+## Key takeaway
+
+**In a productivity app, the moment that matters is not planning. It is finishing the first task.**
+
+The experience has to carry users through **Plan → Start → Complete** in one continuous flow. A plan that ends at Submit is just a list.
+
+Activation was the first half of the problem. The next question was why activated users came back on day 1 but still didn't plan. That became [Closing Macaw's Adoption Gap](/work/adoption-gap).

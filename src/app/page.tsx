@@ -1,95 +1,53 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+import Link from "next/link";
+import { Header, Footer, Social } from "@/components/chrome";
+import { Thumb } from "@/components/mdx";
+import { getAllCases } from "@/lib/work";
+import { thumbs, cardMeta } from "@/lib/site";
+
+const proof = [
+  { value: "5% → 43.4%", label: "D1 adoption at Macaw, across onboarding iterations", accent: true },
+  { value: "44% → 65%", label: "Activation after MVP launch (first task completed after planning, day 0)" },
+  { value: "−70%", label: "Design-to-dev handoff errors after rebuilding our design system" },
+  { value: "3 designers", label: "Mentored from junior to senior" },
+];
 
 export default function Home() {
+  const cases = getAllCases();
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol>
-          <li>
-            Get started by editing <code>src/app/page.tsx</code>.
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
+    <>
+      <Header current="work" />
+      <main>
+        <section className="container hero">
+          <h1>I lead design teams and grow products by changing how users behave.</h1>
+          <p className="lead">— Product Design Manager &amp; Growth PM. 8+ years leading design teams, 4+ years owning growth. Based in Ho Chi Minh City.</p>
+          <div className="social-row"><span className="dash" aria-hidden="true" /><Social /></div>
+        </section>
 
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles.secondary}
-          >
-            Read our docs
-          </a>
-        </div>
+        <section className="proof" aria-label="Key results">
+          <div className="container">
+            {proof.map((p) => (
+              <div key={p.value}>
+                <div className={`metric${p.accent ? " accent" : ""}`}>{p.value}</div>
+                <p className="metric-label">{p.label}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section id="work" className="container work" aria-label="Selected work">
+          <div className="work-grid">
+            {cases.map((c) => (
+              <Link key={c.slug} href={`/work/${c.slug}`} className="card">
+                <Thumb layers={thumbs[c.slug] ?? []} />
+                <h3>{c.title}</h3>
+                <p>{c.summary}</p>
+                <p className="meta"><strong>{cardMeta[c.slug]?.metric}</strong> · {cardMeta[c.slug]?.line}</p>
+              </Link>
+            ))}
+          </div>
+        </section>
       </main>
-      <footer className={styles.footer}>
-        <a
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+      <Footer />
+    </>
   );
 }

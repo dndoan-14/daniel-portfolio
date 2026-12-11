@@ -1,0 +1,109 @@
+---
+title: "Yolo Chat: Building Trust Between Strangers"
+slug: "yolo-chat"
+order: 4
+summary: "A messaging platform for freelancers and clients who have never met. I designed the trust layer: verified profiles, business cards and post-project ratings."
+heroMetric: "0→1 · 10+ user interviews"
+role: "Product Design Manager · hands-on design & research"
+timeline: "2016–2018"
+team: "Me · 2 UI designers · 6 developers"
+domain: "Business messaging (iOS, web app)"
+tags: ["0→1", "Trust & safety UX", "User research", "Team building"]
+seo:
+  title: "Yolo Chat: Building Trust Between Strangers — Daniel Doan"
+  description: "Designing a business chat app for freelancers and clients from scratch: user research, a layered trust system, and growing a design team from one to three."
+---
+
+<TLDR
+  problem="Freelancers and clients often start working together as strangers. Before they talk rates or share files, they need a reason to trust each other, and general chat apps give them none."
+  role="Product Design Manager, hands-on. I ran the user research, set the product priorities for design, designed the UI in Sketch, built the UI library, and grew the design team from just me to three people."
+  results={[
+    "Designed and shipped a new product from scratch on iOS and web",
+    "Built a layered trust system: profiles, verification, business cards and ratings",
+    "Grew the design team from 1 to 3 and set up our first shared review criteria"
+  ]}
+/>
+
+## Context
+
+Yolo Chat was a new product from Macaw-Worklab: a business messaging app connecting freelancers with the clients who hire them for project-based work. We designed it from scratch for iOS and the web.
+
+Freelancers already had chat apps. They used Zalo for clients and Slack for teams. So the question was never "can people send messages?" It was **why would a freelancer and a client who have never met trust each other enough to work together?**
+
+This case has no product metrics. We didn't have analytics at the time, so it focuses on the problem, the decisions and how the team worked.
+
+## Research
+
+I interviewed 10+ freelancers in person, at the coworking spaces where they worked (UP, WeWork, Toong). Each session took 30–45 minutes and covered how they found clients, how first conversations went, and where their current chat apps fell short. I also studied how Zalo and Slack handled conversations and notifications.
+
+**Three insights**
+1. **Trust has to be visible before the first message.** Freelancers decided whether to reply based on who was writing, not what they wrote.
+2. **The tone sits in between.** A contract discussion is formal, a quick "can you revise this?" is casual. Neither Slack nor Zalo fit both.
+3. **Project context changes what a message means.** "Can we talk?" reads differently two days before a deadline.
+
+<Gallery images={["https://uxfolio-prod.s3.us-east-1.amazonaws.com/5d2438a887e28a0004720cd5/6a178d4cd064fb47dd39ddd9/mNIRaF11vvQ46Aeu.jpeg"]} caption="Yolo Chat on the web" />
+
+## What we built first, and what we parked
+
+Three insights meant three possible directions. We couldn't build all of them in the first release.
+
+| Direction | Decision | Why |
+|---|---|---|
+| **Trust between strangers** | ✅ Build first | It was what set us apart. Any chat app can send messages; few help two strangers decide whether to trust each other |
+| **Formal vs. casual tone** | ⏸ Parked | Important, but not a reason to switch apps on its own |
+| **Project context in chat** | ⏸ Parked | Our PM's feedback was that linking messages to projects, deadlines and deliverables was too complex to build well at that stage |
+
+I set trust as the design priority. Everything below serves it.
+
+## The trust layer
+
+Trust doesn't come from one feature. We stacked several small signals, each one hard to fake on its own.
+
+**1. Profile completion.** Freelancers add their real name, photo, skills, hourly rate, experience and work samples. We framed it as an investment: a more complete profile brings better client inquiries.
+
+**2. Email verification.** A verified email earns a blue check that shows on the profile and in the chat header. It's the first signal a client sees, and harder to fake than a profile.
+
+<Gallery images={["https://uxfolio-prod.s3.us-east-1.amazonaws.com/5d2438a887e28a0004720cd5/6a178d4cd064fb47dd39ddd9/CInkS2EE5K4NcZRZ.png", "https://uxfolio-prod.s3.us-east-1.amazonaws.com/5d2438a887e28a0004720cd5/6a178d4cd064fb47dd39ddd9/o2ZO6uBViU3S9y71.png", "https://uxfolio-prod.s3.us-east-1.amazonaws.com/5d2438a887e28a0004720cd5/6a178d4cd064fb47dd39ddd9/fRxanPhqywHMMvdU.png"]} caption="Profile, verification and the chat header on iOS" />
+
+**3. Business card.** Every user gets a shareable card: name, photo, top skills, ratings and the verified badge. The card came from a separate Macaw-Worklab business namecard app, which we integrated into the Yolo Chat profile. Users could add it to their email signature, share it on LinkedIn or attach it to proposals, so their credibility travelled outside the app.
+
+**4. Ratings after the project.** When a project ends, the client rates the freelancer from 1 to 5 stars and can add a written review. The review shows on the freelancer's profile **and inside the conversation history**, so future clients see it where the work actually happened.
+
+This closes the loop: good work leads to good reviews, good reviews lead to more inquiries, and professional behavior pays off.
+
+<Gallery images={["https://uxfolio-prod.s3.us-east-1.amazonaws.com/5d2438a887e28a0004720cd5/6a178d4cd064fb47dd39ddd9/pcBg4MH4GTqV9z4V.png", "https://uxfolio-prod.s3.us-east-1.amazonaws.com/5d2438a887e28a0004720cd5/6a178d4cd064fb47dd39ddd9/XxbOIPmlkqhWXvxJ.png", "https://uxfolio-prod.s3.us-east-1.amazonaws.com/5d2438a887e28a0004720cd5/6a178d4cd064fb47dd39ddd9/Tf3Yel5k85LB6y9A.png"]} caption="Business card and post-project rating" />
+
+**Notifications.** For notifications I studied Slack's model and adapted it to one-to-one business conversations, rather than designing a new system from scratch.
+
+## Building the team and the craft
+
+**Growing the team.** I started as the only designer. As the work grew, I hired one designer to support the web, then a second for the web app, which had the most screens, and for brand assets (logo, landing page). I kept designing and reviewing hands-on throughout.
+
+**A weekly rhythm.** We ran the design work on Trello, which suited a team that wasn't running agile yet. Each week had a fixed rhythm:
+- **Monday:** break down the week's work.
+- **Daily:** a quick stand-up.
+- **Wednesday:** a mid-week review to check progress and whether the direction was right.
+- **Friday:** a final review where each designer presented their work.
+
+**Shared review criteria.** When the team went from one designer to two, feedback like "make it nicer" stopped working. I set three criteria for every review:
+- **Clarity:** is the intent obvious without explanation?
+- **Consistency:** does it follow patterns we've already set?
+- **Efficiency:** is there friction we can remove?
+
+Designers knew exactly what I'd look for, and reviews got shorter. We refined the criteria in later years, but the habit stuck: every review runs against shared, named criteria, not personal taste.
+
+**Handoff.** Before handing off, I documented component specs (sizes, spacing, colors), states (enabled, disabled, loading, error), interaction notes and color-contrast notes. I also built a UI library so both platforms drew from the same components. This cut down "what did the designer mean?" questions during development.
+
+<Gallery images={["https://uxfolio-prod.s3.us-east-1.amazonaws.com/5d2438a887e28a0004720cd5/6a178d4cd064fb47dd39ddd9/i5MyymsC3v4T2hh8.jpeg", "https://uxfolio-prod.s3.us-east-1.amazonaws.com/5d2438a887e28a0004720cd5/6a178d4cd064fb47dd39ddd9/5ian7cuFLXF4a73l.jpeg"]} cols={2} caption="Web app screens built from the shared UI library" />
+
+## Reflection
+
+**What I learned**
+- **Trust in a marketplace needs several signals, not one.** Profile, verification, business card and ratings each fill a gap the others leave open.
+- **Prioritizing is a design decision.** Parking tone and project context let us do trust properly instead of doing three things halfway.
+- **Cross-platform means respecting each platform.** iOS and web navigation differ; the core flows stay the same.
+
+**What I'd do differently**
+- **Measure from the start.** We had no analytics, so we never knew which trust signal mattered most. Today I'd track profile completion, verification and reply rate from the first release.
+
+**What came next:** the review criteria and component library became the starting point for the design system I later built at Macaw.
